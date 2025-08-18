@@ -10,7 +10,7 @@ This project is conducted on OpenAI Gym’s LunarLander-v2, comparing **tabular 
 
 **Reward function:** Moving toward and stabilizing near the landing pad yields approximately **+100 to +140**. **Successful landing** gives **+100**, **crash** gives **−100**; **+10** for each leg in contact. There is a **per-frame penalty** of **−0.3** for the main engine and **−0.03** for the side engines.
 
-![Lunar Lander](data/Lunar Lander.png)
+![Lunar Lander](data/Lunar_Lander.png)
 
 ---
 
@@ -84,7 +84,7 @@ This project is conducted on OpenAI Gym’s LunarLander-v2, comparing **tabular 
    Q(s,a)\leftarrow Q(s,a)+\alpha\big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\big]
    $$
    
-   
+   ​	
    
    3. **Write to the model:** Append (s,a)\to(s',r,\text{done}) to `model[(s,a)]`.  
    
@@ -113,9 +113,9 @@ This project is conducted on OpenAI Gym’s LunarLander-v2, comparing **tabular 
 
 To investigate the impact of learning rate on training performance, we conducted experiments comparing Q-Learning and Dyna-Q under five learning rate settings: 0.001, 0.005, 0.01, 0.05, and 0.1.
 
-![Q-Learning reward vs LR](data/Q-Learning reward vs LR.png)
+![Q-Learning reward vs LR](data/QLearning_reward_vs_LR.png)
 
-![Dyna-Q reward vs LR](data/Dyna-Q reward vs LR.png)
+![Dyna-Q reward vs LR](data/DynaQ_reward_vs_LR.png)
 
 For Q-Learning, higher learning rates (0.05 and 0.1) resulted in significantly better performance. Specifically, a learning rate of 0.1 had the highest average reward, eventually reaching values above +100, and began showing steady improvement around the 1000-episode mark.
 
@@ -125,7 +125,7 @@ For Dyna-Q, the impact of the learning rate was different. Moderate learning rat
 
 To further analyze the behavior of the Dyna-Q algorithm, we evaluated its performance under different numbers of planning steps ps ∈ {0, 15, 30, 45, 60} while fixing the learning rate at 0.005. The planning step refers to the number of times the agent simulates updates using its learned model for every real interaction.
 
-![Effect of PS](data/Effect of PS.png)
+![Effect of PS](data/Effect_of_PS.png)
 
 When ps = 0, Dyna-Q degenerates into vanilla Q-learning using a small learning rate. As expected, this configuration did not show any improvement over time. With ps = 30, the agent showed significantly faster convergence. Increasing to ps = 45 provided even better early performance, with reward curves increasing sharply after 500 episodes and stabilizing above +100.
 
@@ -133,9 +133,9 @@ When ps = 0, Dyna-Q degenerates into vanilla Q-learning using a small learning r
 
 To directly evaluate performance differences between the two reinforcement learning paradigms, we performed a head-to-head comparison between Q-Learning with its best learning rate α = 0.1, and Dyna-Q with its best learning rate α = 0.005 and the planning step ps = 45.
 
-![Best Performance](data/Best Performance.png)
+![Best Performance](data/Best_Performance.png)
 
-![Reward gap](data/Reward gap.png)
+![Reward gap](data/Reward_gap.png)
 
 In the early phase of training (0–1000 episodes), both algorithms experienced negative rewards, reflecting initial exploration and poor policy performance. However, Dyna-Q rapidly outpaced Q-Learning starting around episode 1000, exhibiting smoother and more accelerated improvement.
 
