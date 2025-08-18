@@ -78,13 +78,10 @@ This project is conducted on OpenAI Gym’s LunarLander-v2, comparing **tabular 
    1. Use \(\epsilon\)-greedy in the real environment to choose \(a\), and obtain (r, s', \text{done}).  
    
    2. **Real-step Q-learning update:**  
-   
       
-   $$
-   Q(s,a)\leftarrow Q(s,a)+\alpha\big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\big]
-   $$
-   
-   ​	
+$$
+Q(s,a)\leftarrow Q(s,a)+\alpha\Big(r+\gamma\max_{a'}Q(s',a')-Q(s,a)\Big)
+$$
    
    3. **Write to the model:** Append (s,a)\to(s',r,\text{done}) to `model[(s,a)]`.  
    
