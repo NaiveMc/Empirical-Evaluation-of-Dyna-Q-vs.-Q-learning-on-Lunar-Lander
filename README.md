@@ -21,10 +21,14 @@ This project is conducted on OpenAI Gym’s LunarLander-v2, comparing **tabular 
 - **Goal:** Learn the optimal action-value function \(Q^\*(s,a)\), selecting actions that maximize the long-term discounted return from any state.
 
 - **Update rule:**
+  
+  
   $$
   Q(s,a)\leftarrow Q(s,a)+\alpha\Big(r+\gamma\max_{a'}Q(s',a')-Q(s,a)\Big)
   $$
-
+  
+  
+  
   - Use the **next-state optimal long-term target** \(\max_{a'} Q(s',a')\) as the learning target.
   - Even if the behavior policy is \(\epsilon\)-greedy (i.e., explores randomly), the update still **moves toward the greedy policy’s target**.
   - The term is the **present-value estimate** of what you would obtain **from the next step onward if you always choose the optimal actions**.
@@ -71,17 +75,23 @@ This project is conducted on OpenAI Gym’s LunarLander-v2, comparing **tabular 
 
 2. **Per-episode training:** Repeat for each time step:  
    1. Use \(\epsilon\)-greedy in the real environment to choose \(a\), and obtain (r, s', \text{done}).  
+   
    2. **Real-step Q-learning update:**  
-      $$
-      Q(s,a)\leftarrow Q(s,a)+\alpha\big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\big]
-      $$
+   
+      
+   $$
+   Q(s,a)\leftarrow Q(s,a)+\alpha\big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\big]
+   $$
+   
    3. **Write to the model:** Append (s,a)\to(s',r,\text{done}) to `model[(s,a)]`.  
+   
    4. **Plan \(n\) times:** Repeat \(n\) times  
       - Randomly sample a previously seen \((\tilde s,\tilde a)\);  
       - Randomly fetch one recorded transition \((\tilde s',\tilde r,\text{done})\) from `model[(\tilde s,\tilde a)]`;  
       - Perform an **imagined update** on \(Q(\tilde s,\tilde a)\) using the same Q-learning target.  
+   
    5. Set \(s \leftarrow s'\); if `done`, terminate the episode; at the end of the episode, decay \(\epsilon\).  
-
+   
 3. **Logging/Visualization:** Same as above.
 
 > Dyna-Q = **Q-learning (real step) + \(n\) planning (imagined) steps**. A larger \(n\) yields more learning updates per real sample and faster initial progress, but increases per-step computation and may amplify noise if the model is biased.
@@ -100,7 +110,7 @@ This project is conducted on OpenAI Gym’s LunarLander-v2, comparing **tabular 
 
 To investigate the impact of learning rate on training performance, we conducted experiments comparing Q-Learning and Dyna-Q under five learning rate settings: 0.001, 0.005, 0.01, 0.05, and 0.1.
 
-![Q-Learning reward vs LR](D:/GT_Courses/Online Machine Learning/Project/LunarLander-v2/data/Q-Learning reward vs LR.png)
+![Q-Learning reward vs LR](data/Q-Learning reward vs LR.png)
 
 ![Dyna-Q reward vs LR](D:/GT_Courses/Online Machine Learning/Project/LunarLander-v2/data/Dyna-Q reward vs LR.png)
 
@@ -112,7 +122,7 @@ For Dyna-Q, the impact of the learning rate was different. Moderate learning rat
 
 To further analyze the behavior of the Dyna-Q algorithm, we evaluated its performance under different numbers of planning steps ps ∈ {0, 15, 30, 45, 60} while fixing the learning rate at 0.005. The planning step refers to the number of times the agent simulates updates using its learned model for every real interaction.
 
-![Effect of PS](D:/GT_Courses/Online Machine Learning/Project/LunarLander-v2/data/Effect of PS.png)
+![Effect of PS](data/Effect of PS.png)
 
 When ps = 0, Dyna-Q degenerates into vanilla Q-learning using a small learning rate. As expected, this configuration did not show any improvement over time. With ps = 30, the agent showed significantly faster convergence. Increasing to ps = 45 provided even better early performance, with reward curves increasing sharply after 500 episodes and stabilizing above +100.
 
@@ -120,9 +130,9 @@ When ps = 0, Dyna-Q degenerates into vanilla Q-learning using a small learning r
 
 To directly evaluate performance differences between the two reinforcement learning paradigms, we performed a head-to-head comparison between Q-Learning with its best learning rate α = 0.1, and Dyna-Q with its best learning rate α = 0.005 and the planning step ps = 45.
 
-![Best Performance](D:/GT_Courses/Online Machine Learning/Project/LunarLander-v2/data/Best Performance.png)
+![Best Performance](data/Best Performance.png)
 
-![Reward gap](D:/GT_Courses/Online Machine Learning/Project/LunarLander-v2/data/Reward gap.png)
+![Reward gap](data/Reward gap.png)
 
 In the early phase of training (0–1000 episodes), both algorithms experienced negative rewards, reflecting initial exploration and poor policy performance. However, Dyna-Q rapidly outpaced Q-Learning starting around episode 1000, exhibiting smoother and more accelerated improvement.
 
