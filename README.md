@@ -10,7 +10,7 @@ This project is conducted on OpenAI Gym’s LunarLander-v2, comparing **tabular 
 
 **Reward function:** Moving toward and stabilizing near the landing pad yields approximately **+100 to +140**. **Successful landing** gives **+100**, **crash** gives **−100**; **+10** for each leg in contact. There is a **per-frame penalty** of **−0.3** for the main engine and **−0.03** for the side engines.
 
-![Lunar Lander](data\Lunar Lander.png)
+![Lunar Lander](data/Lunar Lander.png)
 
 ---
 
@@ -74,6 +74,7 @@ This project is conducted on OpenAI Gym’s LunarLander-v2, comparing **tabular 
 1. **Initialization:** Discretize the state space, initialize \(Q\), and create an empty **model store** `model[(s,a)]`.  
 
 2. **Per-episode training:** Repeat for each time step:  
+   
    1. Use \(\epsilon\)-greedy in the real environment to choose \(a\), and obtain (r, s', \text{done}).  
    
    2. **Real-step Q-learning update:**  
@@ -82,6 +83,8 @@ This project is conducted on OpenAI Gym’s LunarLander-v2, comparing **tabular 
    $$
    Q(s,a)\leftarrow Q(s,a)+\alpha\big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\big]
    $$
+   
+   
    
    3. **Write to the model:** Append (s,a)\to(s',r,\text{done}) to `model[(s,a)]`.  
    
@@ -112,7 +115,7 @@ To investigate the impact of learning rate on training performance, we conducted
 
 ![Q-Learning reward vs LR](data/Q-Learning reward vs LR.png)
 
-![Dyna-Q reward vs LR](D:/GT_Courses/Online Machine Learning/Project/LunarLander-v2/data/Dyna-Q reward vs LR.png)
+![Dyna-Q reward vs LR](data/Dyna-Q reward vs LR.png)
 
 For Q-Learning, higher learning rates (0.05 and 0.1) resulted in significantly better performance. Specifically, a learning rate of 0.1 had the highest average reward, eventually reaching values above +100, and began showing steady improvement around the 1000-episode mark.
 
